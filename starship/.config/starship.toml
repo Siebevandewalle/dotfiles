@@ -1,0 +1,57 @@
+# ~/.config/starship.toml: prompt layout, close to the lean Powerlevel10k style.
+# All options: https://starship.rs/config/
+
+add_newline = false
+
+# Left: [user@host over SSH] folder branch rebase/merge-state git-status ❯
+format = "($username$hostname )$directory$git_branch$git_state$git_status$character"
+# Right: exit code, duration, background jobs, Python venv
+right_format = "$status$cmd_duration$jobs$python"
+
+[username]
+format = "[$user]($style)"
+
+[hostname]
+format = "[@$hostname]($style)"
+
+[directory]
+truncation_length = 8
+truncate_to_repo = false
+style = "bold blue"
+
+[git_branch]
+symbol = ""
+format = "[$branch]($style) "
+style = "green"
+
+# Counts like Powerlevel10k: ⇣behind ⇡ahead *stashes ~conflicts +staged !changed ?untracked
+# Each symbol ends with a space, so the parts are separated.
+[git_status]
+format = "([$ahead_behind$all_status]($style))"
+style = "yellow"
+behind = "⇣${count} "
+ahead = "⇡${count} "
+diverged = "⇣${behind_count}⇡${ahead_count} "
+stashed = "*${count} "
+conflicted = "~${count} "
+staged = "+${count} "
+modified = "!${count} "
+renamed = "»${count} "
+deleted = "✘${count} "
+untracked = "?${count} "
+
+[status]
+disabled = false
+symbol = "✘ "
+format = "[$symbol$status]($style) "
+
+[cmd_duration]
+min_time = 3000
+format = "[$duration]($style) "
+style = "yellow"
+
+[python]
+symbol = "\ue73c "
+detect_extensions = []
+detect_files = []
+format = "[$symbol$virtualenv]($style) "
